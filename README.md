@@ -115,6 +115,17 @@ El código completo se encuentra en la carpeta [`./Codigo`](./Codigo/).
 
 El sistema funciona mediante un lazo de control cerrado que busca mantener el ángulo de inclinación en el punto de equilibrio (`setpoint` ≈ 0°). Cuando el robot se inclina, los motores aceleran en la misma dirección de la caída para devolver la base bajo el centro de masa.
 
+```mermaid
+graph LR
+    Ref(["Setpoint (0°)"]) --> Sum((("±")))
+    Sum -->|"Error e(t)"| PID["Controlador PID<br/>(Arduino UNO)"]
+    PID -->|"PWM / Dirección"| Act["Actuadores<br/>(L298N + Motores DC)"]
+    Act -->|"Torque"| Planta["Planta<br/>(Robot Autobalancín)"]
+    Planta --> Salida(["Ángulo real θ"])
+    Planta --> Sensor["Sensor IMU +<br/>Filtro Complementario"]
+    Sensor -->|"Ángulo medido (-)"| Sum
+```
+
 <p align="center">
   <img src="./Multimedia/diagrama_control.png" alt="Diagrama de bloques del sistema de control" width="800">
 </p>
