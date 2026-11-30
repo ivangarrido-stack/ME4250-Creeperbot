@@ -1,4 +1,4 @@
-# Proyecto Mecatrónica ME4250 - CreeperBot
+# Proyecto Mecatrónica ME4250 - CREEPERBOT
 
 <p align="center">
   <img width="300" alt="Render CAD Creeper" src="./Multimedia/render_cad.png" />
