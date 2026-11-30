@@ -1,22 +1,20 @@
 # Proyecto Mecatrónica ME4250 - CREEPERBOT
 
 <p align="center">
-  <img width="300" alt="Render CAD Creeper" src="./Multimedia/render_cad.png" />
-  <img width="300" alt="Prototipo Final Creeper" src="./Multimedia/robot_final.jpeg" />
+  <img width="300" alt="Render CAD CREEPERBOT" src="./Multimedia/render_cad.png" />
+  <img width="300" alt="Prototipo Final CREEPERBOT" src="./Multimedia/robot_final.jpeg" />
 </p>
 
 ## Integrantes
-- Ivan Garrido
 - Camila Alfaro
-- M. Celeste Zarate
+- Iván Garrido
 - Ignacio Torres
+- M. Celeste Zarate
 
 ## Equipo Docente
-- **Profesor:** Harold Valenzuela
-- **Auxiliares:** Emilia Gutiérrez y Benjamín Bou
-- **Ayudantes:** Fernanda Echeverría, Joaquín Zúñiga y Hernan Reyes.
-
-
+- **Profesor:** Harold Valenzuela Coloma
+- **Auxiliares:** Emilia Gutiérrez, Benjamín Bou
+- **Ayudantes:** Fernanda Echeverría, Joaquín Zúñiga, Hernán Reyes
 
 ---
 
@@ -33,122 +31,134 @@
 ---
 
 # Descripción
-El presente repositorio contiene la documentación, códigos fuente y modelos CAD correspondientes al desarrollo del robot autobalancín con temática de **Creeper (Minecraft)**.
+El presente repositorio contiene la documentación, código fuente, planos y modelos CAD correspondientes al desarrollo de **CREEPERBOT**, un robot autobalancín diseñado y construido para el curso ME4250 Mecatrónica (DIMEC, Universidad de Chile).
 
-El prototipo opera como un péndulo invertido sobre dos ruedas capaz de mantener su equilibrio vertical de forma autónoma frente a perturbaciones externas. La propuesta estética reinterpreta la geometría prismática y pixelada del personaje mediante un diseño modelado en **Fusion 360**, combinando una estructura resistente con una distribución interna por niveles que optimiza la posición del centro de masa y facilita el montaje del cableado.
+El prototipo opera como un péndulo invertido sobre dos ruedas capaz de mantener su verticalidad de forma autónoma frente a perturbaciones. Su diseño exterior está inspirado en el **Creeper** de *Minecraft*, combinando una carcasa liviana de cartón con un chasis estructural multinivel en MDF de 3 mm modelado en Fusion 360. Esta arquitectura interna optimiza la altura del centro de masa y facilita el montaje, cableado y mantenimiento de la electrónica.
 
-El sistema es controlado por un microcontrolador **Arduino UNO**, el cual procesa en tiempo real la inclinación medida por un sensor inercial (**MPU-9265**). A través de un algoritmo de control **PID** implementado en C++, el controlador regula el sentido y la velocidad de los motores DC mediante un puente H **L298N**, demostrando la aplicación práctica de dinámica de cuerpos rígidos y control en lazo cerrado.
+A nivel de control, el robot utiliza un **Arduino UNO** que procesa en tiempo real los datos de inclinación del módulo inercial **MPU-92.65** mediante un filtro complementario. Un algoritmo **PID** con compensación de velocidad en C++ comanda dos motorreductores DC TT a través de un puente H **L298N**, demostrando la aplicación práctica de dinámica de cuerpos rígidos y control en lazo cerrado.
 
 **Características principales:**
-- **Modelado CAD:** Diseño paramétrico en Fusion 360 integrando chasis interno y carcasa exterior.
-- **Fabricación:** Combinación de corte láser en MDF para la estructura y pisos internos, impresión 3D para componentes específicos y detalles estéticos, y carcasa fabricada en cartón
-- **Electrónica:** Integración de Arduino UNO, IMU (MPU-9265), driver L298N y motorreductores DC.
-- **Control:** Estabilización en tiempo real mediante filtro complementario y lazo PID.
+- **Modelado CAD:** Chasis multinivel y carcasa diseñados en Fusion 360, con estimación de centro de masa a ~6 cm sobre el eje de las ruedas.
+- **Fabricación:** Corte láser en MDF de 3 mm y barras de madera para el chasis; carcasa exterior en cartón con apoyos estabilizadores.
+- **Electrónica:** Integración de Arduino UNO, IMU MPU-92.65 (I2C), driver L298N y motorreductores DC TT (1:48).
+- **Control:** Lazo PID a 200 Hz con calibración automática, *anti-windup*, compensación de velocidad sin encoders y corte por caída.
 
 ---
 
 # Objetivos
-El objetivo principal de este proyecto es diseñar, fabricar e integrar un robot autobalancín funcional inspirado en la estética de un Creeper, implementando un controlador PID capaz de estabilizar el sistema de forma autónoma compensando la inercia de su estructura vertical.
+El objetivo principal de este proyecto es diseñar, fabricar e integrar un robot autobalancín funcional inspirado en la estética de un Creeper, implementando un controlador PID capaz de mantener el equilibrio dinámico del sistema.
 
-Para cumplir con esto, el proyecto aborda:
-1. **Integración electromecánica:** Conectar y alimentar de forma confiable el Arduino UNO, el sensor inercial, el puente H L298N y los motores DC.
-2. **Diseño estructural y estético:** Desarrollar un chasis modular en MDF e impresión 3D que respete las proporciones icónicas del personaje sin perjudicar la estabilidad dinámica del péndulo invertido.
-3. **Implementación y sintonización de control:** Programar la lectura sensorial filtrada y ajustar experimentalmente las ganancias $K_p$, $K_i$ y $K_d$ para lograr una respuesta rápida y estable ante perturbaciones.
+Para lograrlo, el desarrollo se enfoca en:
+1. **Diseño estructural y estético:** Construir un chasis modular liviano que mantenga bajo el centro de masa y permita montar de forma limpia una carcasa representativa del personaje.
+2. **Integración electrónica:** Conectar y alimentar de forma estable el Arduino UNO, el sensor MPU-92.65, el driver L298N y los motorreductores DC TT.
+3. **Control automático:** Implementar la lectura sensorial filtrada y sintonizar un controlador PID con compensación de velocidad que estabilice el robot y frene desplazamientos no deseados.
 
 ---
 
 # Listado de materiales
 
-## Hardware y Estructura
+## Estructura y Hardware
 | Componente | Cant. | Material | Proceso | Archivo asociado |
 | :--- | :---: | :---: | :---: | :--- |
-| Placas estructurales / carcasa | [N] | MDF [3 mm] | Corte láser | [Nombre archivo .dxf/.svg] |
-| Soportes / piezas estéticas | [N] | PLA | Impresión 3D | [Nombre archivo .stl] |
+| Placas estructurales (3 niveles) | 3 | MDF 3 mm | Corte láser | [Chasis / Niveles] |
+| Barras estructurales ($\varnothing 6\text{ mm}$) | 12 | Madera | Corte manual | [Chasis] |
+| Soportes / separadores | 9 | Impresión 3D / Comercial | - | [Soportes] |
+| Carcasa Creeper | 1 | Cartón | Fabricación manual | [Carcasa] |
 | Ruedas | 2 | Plástico / Goma | Comercial | - |
-| Pernos, tuercas y separadores | [N] | Acero / Latón | Comercial | - |
+| Pernos, tuercas y tornillos | Varios | Acero | Comercial | - |
 
 ## Componentes electrónicos
 | Componente | Cant. | Uso |
 | :--- | :---: | :--- |
 | Arduino UNO R3 | 1 | Unidad de procesamiento y control PID |
-| Sensor IMU (MPU-6050 / MPU-9250) | 1 | Medición de ángulo y velocidad angular |
-| Driver L298N | 1 | Etapa de potencia y control PWM de motores |
-| Motores DC con caja reductora | 2 | Actuadores de tracción |
-| Batería [Especificar voltaje/tipo] | [N] | Alimentación del sistema |
-| Cables jumper / borneras / interruptor | [N] | Interconexión y encendido |
+| Módulo IMU MPU-92.65 | 1 | Medición de inclinación (*pitch*) y velocidad angular |
+| Driver L298N (Doble puente H) | 1 | Etapa de potencia y control PWM bidireccional (hasta 2A) |
+| Motorreductor DC TT (1:48) | 2 | Actuadores de tracción con doble eje |
+| Pilas / Baterías | 2 | Fuente de alimentación principal del sistema |
+| Portapilas en serie | 1 | Soporte y conexión en serie de las pilas |
+| Interruptor (Switch) | 1 | Corte general de energía |
+| Cables jumper | Varios | Interconexión de señales y potencia |
+
 
 ---
 
 # Diseño
 
-## Inspiración
-El diseño exterior toma como referencia al **Creeper** de *Minecraft*. Su silueta alargada, simétrica y basada en prismas rectangulares se adapta de manera natural a la arquitectura vertical de un robot autobalancín:
-- **Geometría favorable para fabricación:** Las caras planas permiten aprovechar el corte láser en MDF para lograr un ensamblaje rígido, liviano y con uniones limpias tipo encaje.
-- **Identidad visual:** La proporción vertical y el rostro característico permiten disimular el chasis interno, la electrónica y las baterías dentro del volumen del personaje sin comprometer el acceso para mantenimiento.
+## Inspiración y Carcasa
+La estética de **CREEPERBOT** toma como referencia al Creeper de *Minecraft*. Su geometría prismática se adapta naturalmente a la disposición vertical de un robot autobalancín:
+- **Estética liviana:** La carcasa fabricada en cartón replica la silueta y el rostro característico del personaje sin añadir masa excesiva en la zona superior.
+- **Montaje y seguridad:** Cuenta con orificios superiores para acoplarse a las barras de anclaje del chasis (37 mm). Además, las patas frontales y posteriores actúan como **apoyos estabilizadores** cuando el robot se encuentra en reposo.
 
-<p align="center">
-  <img src="./Multimedia/inspiracion_creeper.png" alt="Inspiración Creeper" width="200">
-</p>
+## Arquitectura del Chasis y Centro de Masa
+El chasis fue diseñado como una estructura rígida de **3 niveles en MDF de 3 mm** unidos por barras de madera y tornillos, incluyendo ventanas para el ruteo ordenado de cables y anclajes dedicados para cada componente:
+- **Nivel inferior (Base):** Aloja el portapilas en la parte más baja (reduciendo el centro de masa y facilitando el cambio de baterías), los motores TT en los costados y el driver L298N encima para mantener cables cortos hacia potencia y motores.
+- **Nivel intermedio:** Sostiene el Arduino UNO con pernos y separadores, dejándolo accesible para reprogramación al retirar la carcasa.
+- **Nivel superior:** Ubica el sensor **MPU-92.65** centrado y alineado paralelamente al eje de rotación de las ruedas, maximizando el radio de giro para captar con mayor sensibilidad las variaciones de inclinación (*pitch*).
 
-## Iteraciones y Diseño Final
-- **Iteración 1 ([Título de tu primera versión]):** [Describe brevemente qué probaron inicialmente —por ejemplo, distribución de componentes, altura del centro de masa o tipo de uniones— y qué problema detectaron en las pruebas.]
-- **Iteración 2 / Diseño final ([Título de la versión final]):** [Explica qué modificaron —por ejemplo, reubicación de baterías, refuerzo de soportes de motor o cambio en la fijación del sensor IMU— y cómo eso mejoró la estabilidad del balanceo.]
+Mediante estimación en CAD con masas aproximadas, el **centro de masa (CM)** se ubica a **~6 cm sobre el eje de rotación de las ruedas**.
 
 ---
 
 # Electrónica
-La arquitectura electrónica separa la etapa lógica de la etapa de potencia para asegurar lecturas estables del sensor inercial:
+La etapa de alimentación conecta el portapilas en serie a un **interruptor de corte general** que alimenta directamente el módulo **L298N**. Desde el regulador integrado del L298N se suministran **5V estables hacia el Arduino UNO** compartiendo tierra común (`GND`). El sensor **MPU-92.65** se alimenta a **3.3V** y se comunica por bus **I2C** (`A4`/`SDA` y `A5`/`SCL`, dirección `0x68`).
 
-- **Arduino UNO:** Ejecuta el algoritmo de filtrado y el lazo PID, enviando señales de dirección y PWM al driver.
-- **Sensor MPU-6050 / MPU-9250:** Comunicado vía protocolo I2C (pines `A4`/`SDA` y `A5`/`SCL`), entrega lecturas de aceleración lineal y velocidad angular para estimar el ángulo de inclinación (*pitch*).
-- **Driver L298N:** Recibe las señales digitales y PWM del Arduino y suministra la corriente necesaria a los motores DC desde la batería.
-- **Alimentación:** [Indicar si alimentan el Arduino por `Vin` desde el regulador de 5V del L298N o con fuente separada, y el voltaje total del pack de baterías.]
+### Conexiones principales (Pinout)
+| Subsistema | Pines Arduino | Notas |
+| :--- | :---: | :--- |
+| Motor Izquierdo (L298N) | `ENA = 10`, `IN1 = 9`, `IN2 = 8` | Factor de ajuste `ajusteIzq = 0.7` |
+| Motor Derecho (L298N) | `ENB = 3`, `IN3 = 4`, `IN4 = 5` | Factor de ajuste `ajusteDer = 1.0` |
+| Sensor MPU-92.65 (I2C) | `SDA = A4`, `SCL = A5` | Alimentación `3.3V` y `GND` |
 
 <p align="center">
-  <img src="./Multimedia/esquematico_electronica.png" alt="Esquemático de conexiones" width="700">
+  <img src="./Multimedia/esquematico_electronica.png" alt="Diagrama esquemático de conexiones" width="700">
 </p>
 
 ---
 
 # Software y lógica
-El código completo se encuentra en la carpeta [`./Codigo`](./Codigo/).
+El código fuente completo se encuentra en la carpeta [`./Codigo`](./Codigo/) (`PID.ino`).
 
-El sistema funciona mediante un lazo de control cerrado que busca mantener el ángulo de inclinación en el punto de equilibrio (`setpoint` ≈ 0°). Cuando el robot se inclina, los motores aceleran en la misma dirección de la caída para devolver la base bajo el centro de masa.
+El sistema opera en lazo cerrado buscando mantener el ángulo de inclinación (*pitch*) en el punto de equilibrio calibrado (`setpoint`). Ante cualquier inclinación, los motores aceleran en la dirección de la caída para devolver la base bajo el centro de masa.
 
 ```mermaid
 graph LR
-    Ref(["Setpoint (0°)"]) --> Sum((("±")))
-    Sum -->|"Error e(t)"| PID["Controlador PID<br/>(Arduino UNO)"]
-    PID -->|"PWM / Dirección"| Act["Actuadores<br/>(L298N + Motores DC)"]
-    Act -->|"Torque"| Planta["Planta<br/>(Robot Autobalancín)"]
+    Ref(["Setpoint calibrado"]) --> Sum((("±")))
+    Sum -->|"Error e(t)"| PID["Controlador PID +<br/>Compensación Kv (Arduino)"]
+    PID -->|"PWM / Dirección"| Act["Actuadores<br/>(L298N + Motores TT)"]
+    Act -->|"Torque"| Planta["Planta<br/>(CREEPERBOT)"]
     Planta --> Salida(["Ángulo real θ"])
-    Planta --> Sensor["Sensor IMU +<br/>Filtro Complementario"]
+    Planta --> Sensor["MPU-92.65 +<br/>Filtro Complementario"]
     Sensor -->|"Ángulo medido (-)"| Sum
 ```
 
-El programa opera a una frecuencia fija de **[ej. 200 Hz / cada 5 ms]** y se estructura en tres etapas:
+El programa se ejecuta a una frecuencia fija de **200 Hz** (`PERIODO = 5000` µs / cada 5 ms) y se organiza en cuatro pilares:
 
-1. **Calibración y lectura sensorial:** Al iniciar, el sensor toma muestras en reposo para calcular los *offsets* iniciales. En ejecución, el ángulo real se calcula fusionando el giroscopio y el acelerómetro mediante un filtro complementario (**[ej. 98% giroscopio / 2% acelerómetro]**) para evitar deriva (*drift*) y filtrar vibraciones mecánicas.
-2. **Controlador PID:** Calcula la señal de control $u(t)$ a partir del error entre el ángulo objetivo y el medido:
-   - **Proporcional ($K_p$ = [valor]):** Entrega la respuesta principal proporcional a la inclinación.
-   - **Integral ($K_i$ = [valor]):** Corrige el error en estado estacionario (incluye límite *anti-windup*).
-   - **Derivativo ($K_d$ = [valor]):** Amortigua la velocidad de inclinación para reducir oscilaciones.
-3. **Accionamiento y seguridad:** Compensa la zona muerta de los motores aplicando un PWM mínimo (`MIN_PWM = [valor]`) y corta la potencia automáticamente si el ángulo excede el límite de caída (`ANGULO_CORTE = [ej. 45° o 60°]`).
+1. **Calibración y filtro complementario:** Al encender, el sistema espera 2 segundos y promedia **500 lecturas en reposo** para calcular el *offset* del giroscopio (`gy_offset`) y el ángulo de equilibrio real (`setpoint`). En ejecución, lee 12 bytes vía I2C desde el registro `0x3B` y fusiona **98% giroscopio (`gyroY`) y 2% acelerómetro (`anguloAcel` vía `atan2`)** para obtener una estimación estable sin deriva.
+2. **Frenado automático (sin encoders):** Para evitar que el robot acelere indefinidamente al intentar equilibrarse, estima su velocidad suavizando la señal de salida (`velEstimada = 0.95 * velEstimada + 0.05 * salida`) y ajusta dinámicamente el `setpoint` con $K_v = 0.05$ (acotado a $\pm 5^\circ$).
+3. **Controlador PID:** Calcula la señal de control a partir del error corregido con ganancias **$K_p = 18.0$**, **$K_i = 1$** y **$K_d = 1$**:
+   - La componente integral cuenta con saturación (*anti-windup*) en el rango `[-20, 20]`.
+   - La componente derivativa utiliza directamente la velocidad angular medida por el giroscopio (`gyroY`) para reducir ruido.
+4. **Accionamiento y seguridad:**
+   - **Corte por caída:** Si `|pitch - setpoint| > 45°` (`anguloCaida = 45`), los motores se detienen de inmediato y se reinician `integral` y `velEstimada`.
+   - **Zona muerta y balanceo de ruedas:** Señales con `vel < 5` detienen los motores; el resto se remapea desde `velMin = 60` hasta `255` para vencer la fricción estática, aplicando `ajusteIzq = 0.7` y `ajusteDer = 1.0` para igualar la velocidad real de ambos motores.
 
 <details>
 <summary>Ver diagrama de flujo de la lógica</summary>
 
 ```mermaid
 graph TD
-    A([Inicio]) --> B[Configurar Serial, I2C y Pines]
-    B --> C[Inicializar y calibrar IMU]
+    A([Inicio]) --> B[Configurar pines L298N, I2C y despertar MPU]
+    B --> C[Calibrar: promediar 500 lecturas para gy_offset y setpoint]
     C --> D([Loop Principal])
-    D --> E{¿Se cumplió tiempo de muestreo dt?}
+    D --> E{¿dt >= 5 ms / 200 Hz?}
     E -- No --> D
-    E -- Sí --> F[Leer IMU y calcular ángulo filtrado]
-    F --> G{"¿|Ángulo| > Ángulo de corte?"}
-    G -- Sí --> H[Detener motores y resetear integral]
-    G -- No --> I[Calcular salida PID]
-    I --> J[Aplicar PWM y dirección a L298N]
+    E -- Sí --> F[Leer MPU-92.65 y calcular pitch con filtro 98/2]
+    F --> G{"¿|pitch - setpoint| > 45°?"}
+    G -- Sí --> H[Detener motores, integral = 0, velEstimada = 0]
+    G -- No --> I[Corregir setpoint con Kv * velEstimada]
+    I --> J[Calcular PID con anti-windup ±20]
+    J --> K[Actualizar velEstimada y mover motores con velMin=60]
     H --> D
-    J --> D
+    K --> D
+```
+</details>
