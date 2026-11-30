@@ -2,7 +2,7 @@
 
 <p align="center">
   <img width="300" alt="Render CAD Creeper" src="./Multimedia/render_cad.png" />
-  <img width="300" alt="Prototipo Final Creeper" src="./Multimedia/robot_final.jpg" />
+  <img width="300" alt="Prototipo Final Creeper" src="./Multimedia/robot_final.jpeg" />
 </p>
 
 ## Integrantes
