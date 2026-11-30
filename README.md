@@ -86,8 +86,15 @@ Para lograrlo, el desarrollo se enfoca en:
 
 ## Inspiración y Carcasa
 La estética de **CREEPERBOT** toma como referencia al Creeper de *Minecraft*. Su geometría prismática se adapta naturalmente a la disposición vertical de un robot autobalancín:
+
+<p align="center">
+  <img src="./Multimedia/inspiracion_creeper.png" alt="Inspiración Creeper" width="200">
+</p>
+
 - **Estética liviana:** La carcasa fabricada en cartón replica la silueta y el rostro característico del personaje sin añadir masa excesiva en la zona superior.
-- **Montaje y seguridad:** Cuenta con orificios superiores para acoplarse a las barras de anclaje del chasis (37 mm). Además, las patas frontales y posteriores actúan como **apoyos estabilizadores** cuando el robot se encuentra en reposo.
+- **Montaje y seguridad:** La carcasa entra a presión y se fija a las barras de anclaje del chasis (37 mm). Además, las patas frontales y posteriores actúan como **apoyos estabilizadores** cuando el robot se encuentra en reposo.
+
+
 
 ## Arquitectura del Chasis y Centro de Masa
 El chasis fue diseñado como una estructura rígida de **3 niveles en MDF de 3 mm** unidos por barras de madera y tornillos, incluyendo ventanas para el ruteo ordenado de cables y anclajes dedicados para cada componente:
