@@ -139,7 +139,7 @@ graph TD
     D --> E{¿Se cumplió tiempo de muestreo dt?}
     E -- No --> D
     E -- Sí --> F[Leer IMU y calcular ángulo filtrado]
-    F --> G{¿|Ángulo| > Ángulo de corte?}
+    F --> G{"¿|Ángulo| > Ángulo de corte?"}
     G -- Sí --> H[Detener motores y resetear integral]
     G -- No --> I[Calcular salida PID]
     I --> J[Aplicar PWM y dirección a L298N]
