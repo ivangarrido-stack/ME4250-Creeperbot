@@ -126,10 +126,6 @@ graph LR
     Sensor -->|"Ángulo medido (-)"| Sum
 ```
 
-<p align="center">
-  <img src="./Multimedia/diagrama_control.png" alt="Diagrama de bloques del sistema de control" width="800">
-</p>
-
 El programa opera a una frecuencia fija de **[ej. 200 Hz / cada 5 ms]** y se estructura en tres etapas:
 
 1. **Calibración y lectura sensorial:** Al iniciar, el sensor toma muestras en reposo para calcular los *offsets* iniciales. En ejecución, el ángulo real se calcula fusionando el giroscopio y el acelerómetro mediante un filtro complementario (**[ej. 98% giroscopio / 2% acelerómetro]**) para evitar deriva (*drift*) y filtrar vibraciones mecánicas.
